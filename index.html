@@ -89,6 +89,189 @@
     .upcoming-item { color: var(--ink); }
     .upcoming-item.is-today { color: #f5d49e; }
 
+    /* Purchase years */
+    .heat { margin: 40px 0 0; }
+    .heat-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      margin: 0;
+      padding: 14px 0;
+      border: 0;
+      border-top: 1px solid var(--line);
+      background: none;
+      color: var(--faint);
+      font: inherit;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: left;
+      cursor: pointer;
+    }
+    .heat-toggle:hover { color: var(--ink); }
+    .heat-toggle:focus-visible {
+      outline: 1px solid #f5d49e;
+      outline-offset: 3px;
+    }
+    .heat-chevron {
+      display: inline-block;
+      font-size: 0.68rem;
+      transition: transform 0.15s ease;
+    }
+    .heat.is-open .heat-chevron { transform: rotate(90deg); }
+    .heat-body { display: none; padding: 4px 0 8px; }
+    .heat.is-open .heat-body { display: block; }
+    .heat-sublabel {
+      color: var(--faint);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .heat-sublabel { margin: 22px 0 8px; }
+    .heat-note {
+      margin-top: 8px;
+      max-width: 40rem;
+      color: var(--dim);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+    .heat-plot { margin-top: 18px; }
+    .heat-years {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      height: 128px;
+    }
+    .heat-col {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      background: none;
+      border: 0;
+      padding: 0 0 6px;
+      color: inherit;
+      font: inherit;
+    }
+    button.heat-col { cursor: pointer; }
+    .heat-count {
+      min-height: 0.75rem;
+      color: #f5d49e;
+      font-size: 0.72rem;
+      line-height: 1;
+    }
+    .heat-bar {
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 18px;
+      background: #b7b1a8;
+      border-radius: 2px 2px 0 0;
+    }
+    .heat-col.is-empty .heat-bar {
+      max-width: 8px;
+      background: #3a3632;
+    }
+    .heat-col.is-peak .heat-bar { background: #f5d49e; }
+    .heat-col.is-on .heat-bar { background: #fff6e4; }
+    .heat-year-label {
+      min-height: 0.7rem;
+      color: var(--faint);
+      font-size: 0.68rem;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .heat-col.is-peak .heat-year-label { color: #f5d49e; }
+    @media (max-width: 700px) {
+      .heat-year-label.is-optional { visibility: hidden; }
+    }
+    .heat-season {
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr) 28px;
+      gap: 8px;
+      align-items: end;
+      margin-top: 7px;
+    }
+    .heat-season-year {
+      background: none;
+      border: 0;
+      padding: 0 0 1px;
+      color: var(--dim);
+      font: inherit;
+      font-size: 0.75rem;
+      text-align: left;
+      cursor: pointer;
+    }
+    .heat-season-year:hover { color: var(--ink); }
+    .heat-season-year.is-on {
+      padding: 0 4px;
+      border-radius: 2px;
+      background: #f5d49e;
+      color: #1a1612;
+    }
+    .heat-season-count {
+      padding-bottom: 1px;
+      color: var(--dim);
+      font-size: 0.75rem;
+      text-align: right;
+    }
+    .heat-months {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 4px;
+      align-items: end;
+      height: 64px;
+    }
+    .heat-season-axis { margin-top: 0; }
+    .heat-season-axis .heat-months {
+      height: auto;
+      align-items: center;
+    }
+    .heat-month-label {
+      color: var(--faint);
+      font-size: 0.62rem;
+      text-align: center;
+    }
+    .heat-month {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+    .heat-month.is-empty { cursor: default; }
+    .heat-month-bar {
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 22px;
+      background: #b7b1a8;
+      border-radius: 2px 2px 0 0;
+    }
+    .heat-month.is-hot .heat-month-bar { background: #f5d49e; }
+    .heat-month.is-empty .heat-month-bar { background: #3a3632; }
+    .heat-month.is-on .heat-month-bar { background: #fff6e4; }
+    button.heat-col:hover .heat-bar,
+    button.heat-month:hover .heat-month-bar { background: #d9d3cb; }
+    button.heat-col.is-peak:hover .heat-bar,
+    button.heat-month.is-hot:hover .heat-month-bar { background: #ffe3b0; }
+    button.heat-col.is-on:hover .heat-bar,
+    button.heat-month.is-on:hover .heat-month-bar { background: #fff6e4; }
+    button.heat-col:focus-visible,
+    button.heat-month:focus-visible,
+    .heat-season-year:focus-visible {
+      outline: 1px solid #f5d49e;
+      outline-offset: 2px;
+    }
+
     /* Controls (Search, Chips, View, Sort) */
     .controls {
       display: flex;
@@ -282,6 +465,7 @@
       aspect-ratio: 3 / 4;
       background: var(--card-bg);
       overflow: hidden;
+      border-radius: 8px;
     }
     button.card img {
       width: 100%;
@@ -325,7 +509,27 @@
       font-size: 0.72rem;
       color: var(--faint);
     }
-    button.card:hover .card-thumb-wrap img { outline: 1px solid #3d3935; outline-offset: 3px; }
+    button.card:focus-visible .card-thumb-wrap {
+      outline: 1px solid rgba(245, 212, 158, 0.9);
+      outline-offset: 3px;
+    }
+    button.card:focus-visible > span { color: var(--ink); }
+    @media (hover: hover) and (pointer: fine) {
+      .grid .card { transition: opacity 0.45s ease; }
+      .grid:has(.card:hover) .card { opacity: 0.55; }
+      .grid:has(.card:hover) .card:hover { opacity: 1; }
+      button.card img { transition: transform 0.5s ease; }
+      button.card:hover img { transform: scale(1.045); }
+      button.card:hover .card-thumb-wrap {
+        outline: 1px solid rgba(245, 212, 158, 0.9);
+        outline-offset: 3px;
+      }
+      button.card:hover > span { color: var(--ink); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      button.card img,
+      .grid .card { transition: none; }
+    }
 
     .empty-msg {
       padding: 48px 0;
@@ -515,6 +719,8 @@
       <div class="upcoming-list" id="upcomingList"></div>
     </div>
 
+    <section class="heat" id="heatSection" aria-label="인형이 들어온 때" hidden></section>
+
     <footer>芝 · <a href="https://mindsoap.net">mindsoap</a> · <a href="https://marsko.art">marsko</a></footer>
   </main>
 
@@ -612,6 +818,8 @@
     let selectedTagType = null; // "size" | "head" | null
     let selectedTagValue = null; // 태그 문자열 | null
     let searchQuery = "";
+    let selectedSpan = null; // { start, end } as YYYY-MM, inclusive
+    let heatOpen = false;
     let randomOrderMap = new Map();
     let currentDisplayedList = [];
     let currentModalIndex = -1;
@@ -742,6 +950,176 @@
       }
 
       return results;
+    }
+
+    function ymKey(y, m) {
+      return y * 12 + (m - 1);
+    }
+
+    function ymLabel(y, m) {
+      return `${y}-${String(m).padStart(2, "0")}`;
+    }
+
+    function keyToParts(key) {
+      return { y: Math.floor(key / 12), m: (key % 12) + 1 };
+    }
+
+    function formatSpan(start, end) {
+      const [ys, ms] = start.split("-").map(Number);
+      const [ye, me] = end.split("-").map(Number);
+      if (ys === ye && ms === 1 && me === 12) return `${ys}년`;
+      if (ys === ye && ms === me) return `${ys}년 ${ms}월`;
+      if (ys === ye) return `${ys}년 ${ms}–${me}월`;
+      return `${ys}년 ${ms}월–${ye}년 ${me}월`;
+    }
+
+    function spanMatches(span, start, end) {
+      return !!span && span.start === start && span.end === end;
+    }
+
+    function dollInSpan(item, span) {
+      if (!span) return true;
+      if (!item.since) return false;
+      const ym = item.since.slice(0, 7);
+      return ym >= span.start && ym <= span.end;
+    }
+
+    function escAttr(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    }
+
+    function titleFor(items, label) {
+      const names = items.map((it) => it.name);
+      const shown = names.slice(0, 8);
+      const extra = names.length - shown.length;
+      const who = shown.join(", ") + (extra > 0 ? ` 외 ${extra}` : "");
+      const text = who ? `${label} · ${items.length}구 · ${who}` : `${label} · 없음`;
+      return escAttr(text);
+    }
+
+    function renderHeat() {
+      const section = document.getElementById("heatSection");
+      if (!section) return;
+
+      const dated = [];
+      allDolls.forEach((item) => {
+        if (!item.since) return;
+        const parts = item.since.split("-").map(Number);
+        if (parts.length < 2 || !parts[0] || !parts[1]) return;
+        dated.push({ item, y: parts[0], m: parts[1], key: ymKey(parts[0], parts[1]) });
+      });
+
+      if (!dated.length) {
+        section.hidden = true;
+        section.innerHTML = "";
+        return;
+      }
+
+      const byYear = new Map();
+      const byMonth = new Map();
+      dated.forEach((d) => {
+        if (!byYear.has(d.y)) byYear.set(d.y, []);
+        byYear.get(d.y).push(d.item);
+        if (!byMonth.has(d.key)) byMonth.set(d.key, { y: d.y, m: d.m, items: [] });
+        byMonth.get(d.key).items.push(d.item);
+      });
+
+      const minY = Math.min(...dated.map((d) => d.y));
+      const maxY = Math.max(...dated.map((d) => d.y));
+      const years = [];
+      for (let y = minY; y <= maxY; y++) years.push({ y, items: byYear.get(y) || [] });
+
+      const peakCount = Math.max(...years.map((row) => row.items.length));
+      const peakYears = years.filter((row) => row.items.length === peakCount);
+      const peak = peakYears[0];
+
+      const keys = [...byMonth.keys()];
+      const minKey = Math.min(...keys);
+      const maxKey = Math.max(...keys);
+      let bestMonth = null;
+      let bestPair = null;
+      for (let start = minKey; start <= maxKey; start++) {
+        const monthCount = byMonth.get(start)?.items.length || 0;
+        if (!bestMonth || monthCount > bestMonth.count) bestMonth = { start, count: monthCount };
+        if (start >= maxKey) continue;
+        const pairCount = monthCount + (byMonth.get(start + 1)?.items.length || 0);
+        if (!bestPair || pairCount > bestPair.count) bestPair = { start, end: start + 1, count: pairCount };
+      }
+
+      const peakCountLabel = peakCount.toLocaleString("ko-KR");
+      let note = peakYears.length === 1
+        ? `${peak.y}년이 ${peakCountLabel}구로 가장 많았습니다.`
+        : `${peakYears.map((row) => `${row.y}년`).join(" · ")}이 각 ${peakCountLabel}구로 가장 많았습니다.`;
+
+      if (bestPair && bestMonth && bestPair.count > bestMonth.count && bestPair.count > 1) {
+        const a = keyToParts(bestPair.start);
+        const b = keyToParts(bestPair.end);
+        const m = keyToParts(bestMonth.start);
+        const pairInPeak = peakYears.length === 1 && a.y === peak.y && b.y === peak.y;
+        const monthInPeak = peakYears.length === 1 && m.y === peak.y;
+        const pairText = a.y === b.y && pairInPeak
+          ? `${a.m}–${b.m}월`
+          : formatSpan(ymLabel(a.y, a.m), ymLabel(b.y, b.m));
+        const monthText = monthInPeak ? `${m.m}월` : `${m.y}년 ${m.m}월`;
+        note += ` ${pairText}에 ${bestPair.count.toLocaleString("ko-KR")}구가 몰렸고, ${monthText}만 해도 ${bestMonth.count.toLocaleString("ko-KR")}구입니다.`;
+      } else if (bestMonth && bestMonth.count > 1) {
+        const m = keyToParts(bestMonth.start);
+        note += ` ${m.y}년 ${m.m}월에 ${bestMonth.count.toLocaleString("ko-KR")}구가 몰렸습니다.`;
+      }
+
+      const maxMonthCount = Math.max(1, bestMonth ? bestMonth.count : 1);
+      const yearButtons = years.map((row) => {
+        const count = row.items.length;
+        const start = ymLabel(row.y, 1);
+        const end = ymLabel(row.y, 12);
+        const on = spanMatches(selectedSpan, start, end);
+        const h = count === 0 ? 2 : Math.max(10, Math.round(Math.sqrt(count / peakCount) * 78));
+        const showLabel = count >= 3 || row.y === minY || row.y === maxY;
+        if (count === 0) {
+          return `<span class="heat-col is-empty" title="${row.y}년 · 없음"><span class="heat-count"></span><span class="heat-bar" style="height:2px"></span><span class="heat-year-label"></span></span>`;
+        }
+        const cls = [
+          "heat-col",
+          count === peakCount ? "is-peak" : "",
+          on ? "is-on" : "",
+        ].filter(Boolean).join(" ");
+        const labelCls = showLabel && row.y !== minY && row.y !== maxY && count !== peakCount ? " is-optional" : "";
+        return `<button type="button" class="${cls}" data-span-start="${start}" data-span-end="${end}" title="${titleFor(row.items, row.y + "년")}" aria-pressed="${on ? "true" : "false"}"><span class="heat-count">${count === peakCount ? count : ""}</span><span class="heat-bar" style="height:${h}px"></span><span class="heat-year-label${labelCls}">${showLabel ? String(row.y).slice(2) : ""}</span></button>`;
+      }).join("");
+
+      const busyYears = years.filter((row) => row.items.length >= 2);
+      let seasons = "";
+      if (busyYears.length) {
+        const axis = `<div class="heat-season heat-season-axis" aria-hidden="true"><span></span><div class="heat-months">${Array.from({ length: 12 }, (_, i) => `<span class="heat-month-label">${i + 1}</span>`).join("")}</div><span></span></div>`;
+        const rows = busyYears.map((row) => {
+          const yearStart = ymLabel(row.y, 1);
+          const yearEnd = ymLabel(row.y, 12);
+          const yearOn = spanMatches(selectedSpan, yearStart, yearEnd);
+          const cells = Array.from({ length: 12 }, (_, i) => {
+            const m = i + 1;
+            const cell = byMonth.get(ymKey(row.y, m));
+            const count = cell ? cell.items.length : 0;
+            const start = ymLabel(row.y, m);
+            const h = count === 0 ? 2 : Math.max(8, Math.round((count / maxMonthCount) * 52));
+            if (count === 0) {
+              return `<span class="heat-month is-empty"><span class="heat-month-bar" style="height:2px"></span></span>`;
+            }
+            const on = spanMatches(selectedSpan, start, start);
+            const cls = [
+              "heat-month",
+              count === maxMonthCount ? "is-hot" : "",
+              on ? "is-on" : "",
+            ].filter(Boolean).join(" ");
+            return `<button type="button" class="${cls}" data-span-start="${start}" data-span-end="${start}" title="${titleFor(cell.items, `${row.y}년 ${m}월`)}" aria-pressed="${on ? "true" : "false"}"><span class="heat-month-bar" style="height:${h}px"></span></button>`;
+          }).join("");
+          return `<div class="heat-season"><button type="button" class="heat-season-year${yearOn ? " is-on" : ""}" data-span-start="${yearStart}" data-span-end="${yearEnd}" aria-pressed="${yearOn ? "true" : "false"}">${row.y}</button><div class="heat-months">${cells}</div><span class="heat-season-count">${row.items.length}</span></div>`;
+        }).join("");
+        seasons = `<div class="heat-sublabel">달별</div>${axis}${rows}`;
+      }
+
+      section.hidden = false;
+      section.classList.toggle("is-open", heatOpen);
+      section.innerHTML = `<button type="button" class="heat-toggle" aria-expanded="${heatOpen ? "true" : "false"}" aria-controls="heatBody"><span class="heat-chevron" aria-hidden="true">▸</span>들어온 때</button><div class="heat-body" id="heatBody"><p class="heat-note">${note}</p><div class="heat-plot"><div class="heat-years">${yearButtons}</div></div>${seasons}</div>`;
     }
 
     function renderUpcoming() {
@@ -898,6 +1276,7 @@
     }
 
     function render() {
+      renderHeat();
       renderUpcoming();
 
       const root = document.getElementById("sections");
@@ -919,6 +1298,8 @@
         if (selectedTagType === "size" && !item._sizeTags.includes(selectedTagValue)) return false;
         if (selectedTagType === "head" && !item.name.toLowerCase().includes(selectedTagValue.toLowerCase())) return false;
 
+        if (selectedSpan && !dollInSpan(item, selectedSpan)) return false;
+
         // 3. 직접 검색어 필터 (이름 또는 규격 매칭)
         if (q) {
           const matchName = item.name.toLowerCase().includes(q);
@@ -932,6 +1313,7 @@
       const statusText = document.getElementById("statusText");
       const filterConditions = [];
       if (selectedTagValue) filterConditions.push(`태그 [${selectedTagValue}]`);
+      if (selectedSpan) filterConditions.push(formatSpan(selectedSpan.start, selectedSpan.end));
       if (q) filterConditions.push(`검색어 "${searchQuery}"`);
       if (currentView !== "all") {
         const currentSec = sectionsMeta.find((s) => s.id === currentView);
@@ -954,7 +1336,7 @@
       }
 
       // 렌더링
-      if (currentView === "all" && currentSort === "default" && !q && !selectedTagValue) {
+      if (currentView === "all" && currentSort === "default" && !q && !selectedTagValue && !selectedSpan) {
         currentDisplayedList = [];
         for (const sec of window.DOLL_SECTIONS) {
           const items = sec.items || [];
@@ -975,6 +1357,9 @@
         }
       } else {
         const sorted = sortItems(filtered);
+        if (selectedSpan && currentSort === "random") {
+          sorted.sort((a, b) => (a.since || "").localeCompare(b.since || "") || a.name.localeCompare(b.name, "ko"));
+        }
         currentDisplayedList = sorted;
         const el = document.createElement("section");
         const grid = document.createElement("div");
@@ -988,6 +1373,22 @@
     renderQuickChips();
     renderViewTabs();
     render();
+
+    document.getElementById("heatSection").addEventListener("click", (e) => {
+      if (e.target.closest(".heat-toggle")) {
+        heatOpen = !heatOpen;
+        const section = document.getElementById("heatSection");
+        const toggle = section.querySelector(".heat-toggle");
+        section.classList.toggle("is-open", heatOpen);
+        if (toggle) toggle.setAttribute("aria-expanded", heatOpen ? "true" : "false");
+        return;
+      }
+      const btn = e.target.closest("[data-span-start]");
+      if (!btn) return;
+      const next = { start: btn.dataset.spanStart, end: btn.dataset.spanEnd };
+      selectedSpan = spanMatches(selectedSpan, next.start, next.end) ? null : next;
+      render();
+    });
 
     // 1. 보기 탭 클릭
     document.getElementById("viewTabs").addEventListener("click", (e) => {
